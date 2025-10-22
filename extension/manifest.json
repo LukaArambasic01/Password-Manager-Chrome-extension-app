@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "My Password Manager",
+  "version": "1.0",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://hoq1anqlcd.execute-api.eu-north-1.amazonaws.com/*"
+  ]
+}
