@@ -1,20 +1,71 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <style>
-      body { font-family: Arial; padding: 10px; width: 250px; }
-      input { width: 100%; margin-bottom: 5px; }
-      button { width: 100%; }
-      #msg { margin-top: 5px; font-size: 0.9em; color: green; }
-    </style>
-  </head>
-  <body>
-    <h3>Save Password</h3>
-    <input id="site" placeholder="Site">
-    <input id="username" placeholder="Username">
-    <input id="password" placeholder="Password">
-    <button id="save">Save</button>
-    <div id="msg"></div>
-    <script src="popup.js"></script>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Password Manager</title>
+  <style>
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 20px;
+      width: 300px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2f3640;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #dcdde1;
+      border-radius: 5px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #40739e;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background-color: #487eb0;
+    }
+
+    #msg {
+      margin-top: 10px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 20px;
+    }
+
+
+    .success { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h2>My Password Manager</h2>
+
+  <input id="site" placeholder="Website">
+  <input id="username" placeholder="Username">
+  <input id="password" placeholder="Password">
+  <button id="save">Save Password</button>
+
+  <div id="msg"></div>
+
+  <script src="popup.js"></script>
+</body>
 </html>

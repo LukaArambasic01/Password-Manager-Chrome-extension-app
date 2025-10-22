@@ -1,10 +1,14 @@
 document.getElementById("save").addEventListener("click", async () => {
-  const site = document.getElementById("site").value;
-  const username = document.getElementById("username").value;
-  const password = document.getElementById("password").value;
+  const site = document.getElementById("site").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const msg = document.getElementById("msg");
+
+  msg.className = "";
 
   if (!site || !username || !password) {
-    document.getElementById("msg").innerText = "Please fill all fields.";
+    msg.textContent = "Please fill all fields.";
+    msg.className = "error";
     return;
   }
 
@@ -22,11 +26,20 @@ document.getElementById("save").addEventListener("click", async () => {
     console.log(result);
 
     if (response.ok) {
-      document.getElementById("msg").innerText = `Saved! ID: ${result.id}`;
+      msg.textContent = `Saved! ID: ${result.id}`;
+      msg.className = "success";
+
+      // clearing fields
+      document.getElementById("site").value = "";
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
     } else {
-      document.getElementById("msg").innerText = `Error: ${result.error}`;
+      msg.textContent = `Error: ${result.error}`;
+      msg.className = "error";
     }
   } catch (err) {
-    document.getElementById("msg").innerText = `Error: ${err.message}`;
+    msg.textContent = `Error: ${err.message}`;
+    msg.className = "error";
   }
 });
+
